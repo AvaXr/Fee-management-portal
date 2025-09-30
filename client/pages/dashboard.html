@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Fee Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="container">
+    <nav class="nav-container">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#" onclick="showSection('feeFormSection')" class="nav-link active" id="nav-fee-form">
+            Submit Fee Request
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" onclick="showSection('statusSection')" class="nav-link" id="nav-status">
+            Check Status
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" onclick="logout()" class="nav-link">
+            Logout
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="page-header">
+      <h1 class="page-title">Student Dashboard</h1>
+      <p class="page-subtitle">Manage your fee requests and track their status</p>
+    </div>
+
+    <div id="messageContainer"></div>
+
+    <div id="feeFormSection" class="card">
+      <h2 class="section-title">Submit Fee Request</h2>
+      <form id="feeForm" class="fee-form">
+        <div class="form-group">
+          <label class="form-label">Student Name</label>
+          <input type="text" id="studentName" placeholder="Enter your full name" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Registration Number</label>
+          <input type="text" id="regNumber" placeholder="Enter registration number" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Academic Year</label>
+          <input type="text" id="year" placeholder="e.g., 2024-2025" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Branch</label>
+          <input type="text" id="branch" placeholder="e.g., Computer Science" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Section</label>
+          <input type="text" id="section" placeholder="e.g., A, B, C" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fee Type</label>
+          <select id="feeType" required class="form-select">
+            <option value="">Select fee type</option>
+            <option value="semester">Semester Fee</option>
+            <option value="minor">Minor Fee</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Amount ($)</label>
+          <input type="number" id="amount" placeholder="Enter amount" required class="form-input" min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CRT Fee ($)</label>
+          <input type="number" id="crtFee" placeholder="Enter CRT fee (optional)" class="form-input" min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Attendance (%)</label>
+          <input type="text" id="attendance" placeholder="Enter attendance percentage" class="form-input">
+        </div>
+        <button type="submit" class="submit-btn">Submit Request</button>
+      </form>
+      <div id="successMessage" class="success-message hidden">
+        Request submitted successfully! You can track its status using the Check Status section.
+      </div>
+    </div>
+
+    <div id="statusSection" class="card hidden">
+      <h2 class="section-title">Check Request Status</h2>
+      <div class="status-check">
+        <div class="status-input-group">
+          <label class="form-label">Registration Number</label>
+          <input type="text" id="statusRegNumber" placeholder="Enter your registration number" class="form-input">
+        </div>
+        <button onclick="checkStatus()" class="check-btn">Check Status</button>
+      </div>
+      <div id="statusResult" class="status-result" style="display: none;"></div>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/student.js"></script>
+</body>
+</html>

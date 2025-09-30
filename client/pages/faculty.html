@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Approval - Fee Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/faculty.css">
+</head>
+<body>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Faculty Approval</h1>
+      <p class="page-subtitle">Review and manage student fee requests</p>
+    </div>
+
+    <div id="messageContainer"></div>
+
+    <div class="card">
+      <h2 class="section-title">All Fee Requests</h2>
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Student Name</th>
+              <th>Reg Number</th>
+              <th>Fee Type</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTableBody">
+            <tr>
+              <td colspan="7" class="empty-state">
+                <div class="empty-icon">Loading...</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="selectedDetails" class="card details-card hidden">
+      <h2 class="section-title">Selected Student Details</h2>
+      <div>
+        <div class="detail-item">
+          <span class="detail-label">Student Name:</span>
+          <span class="detail-value" id="detailStudentName"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Registration Number:</span>
+          <span class="detail-value" id="detailRegNumber"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Academic Year:</span>
+          <span class="detail-value" id="detailYear"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Branch:</span>
+          <span class="detail-value" id="detailBranch"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Section:</span>
+          <span class="detail-value" id="detailSection"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Fee Type:</span>
+          <span class="detail-value" id="detailFeeType"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Amount:</span>
+          <span class="detail-value" id="detailAmount"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">CRT Fee:</span>
+          <span class="detail-value" id="detailCrtFee"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Attendance:</span>
+          <span class="detail-value" id="detailAttendance"></span>
+        </div>
+      </div>
+      <button onclick="hideDetails()" class="hide-btn">Hide Details</button>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Approval Form</h2>
+      <form id="facultyForm" class="approval-form">
+        <div class="form-group">
+          <label class="form-label">Request ID</label>
+          <input type="text" id="requestId" placeholder="Request ID" required class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="status" required class="form-select">
+            <option value="Approved">Approve Request</option>
+            <option value="Rejected">Reject Request</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Faculty Name</label>
+          <input type="text" id="faculty" placeholder="Enter your name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <input type="text" id="reason" placeholder="Reason (required if rejected)" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-success">Update Request</button>
+      </form>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <button onclick="logout()" class="btn btn-secondary">Logout</button>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/faculty.js"></script>
+</body>
+</html>

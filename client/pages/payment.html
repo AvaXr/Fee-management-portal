@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Payment - Fee Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/payment.css">
+</head>
+<body>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="container payment-container">
+    <button onclick="goBack()" class="back-btn">
+      ← Back to Dashboard
+    </button>
+
+    <div class="page-header">
+      <h1 class="page-title">Secure Payment</h1>
+      <p class="page-subtitle">Complete your fee payment safely and securely</p>
+    </div>
+
+    <div id="messageContainer"></div>
+
+    <div class="card">
+      <div id="amountDisplay" class="amount-display">
+        <div class="amount-text">Loading payment details...</div>
+      </div>
+    </div>
+
+    <div class="card" id="paymentCard">
+      <div class="security-badge">
+        <span class="security-icon">🔒</span>
+        <span>Your payment information is encrypted and secure</span>
+      </div>
+
+      <h2 class="form-title">Payment Information</h2>
+      
+      <form id="paymentForm" class="payment-form">
+        <div class="form-group card-input-group">
+          <label class="form-label">Card Number</label>
+          <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required class="form-input" maxlength="19">
+        </div>
+        
+        <div class="payment-form-grid">
+          <div class="form-group expiry-input-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="text" id="expiryDate" placeholder="MM/YY" required class="form-input" maxlength="5">
+          </div>
+          
+          <div class="form-group cvv-input-group">
+            <label class="form-label">CVV</label>
+            <input type="text" id="cvv" placeholder="123" required class="form-input" maxlength="4">
+          </div>
+        </div>
+        
+        <button type="submit" class="pay-btn" id="payButton">
+          🔒 Pay Securely
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/payment.js"></script>
+</body>
+</html>

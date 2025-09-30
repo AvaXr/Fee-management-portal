@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOD Dashboard - Fee Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/hod.css">
+</head>
+<body>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">HOD Dashboard</h1>
+      <p class="page-subtitle">Comprehensive oversight of all student fee requests</p>
+      <div class="admin-badge">Administrator Access</div>
+    </div>
+
+    <div class="stats-grid" id="statsContainer">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-number" id="totalRequests">-</div>
+        <div class="stat-label">Total Requests</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-number" id="pendingRequests">-</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number" id="approvedRequests">-</div>
+        <div class="stat-label">Approved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-number" id="rejectedRequests">-</div>
+        <div class="stat-label">Rejected</div>
+      </div>
+    </div>
+
+    <div id="messageContainer"></div>
+
+    <div class="card">
+      <h2 class="section-title">All Fee Requests</h2>
+      
+      <div class="filter-section">
+        <input type="text" id="searchInput" placeholder="Search by name or registration..." class="filter-input">
+        <select id="statusFilter" class="filter-input" style="min-width: 150px;">
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Paid">Paid</option>
+        </select>
+        <button onclick="applyFilters()" class="filter-btn">Filter</button>
+        <button onclick="clearFilters()" class="filter-btn clear">Clear</button>
+        <button onclick="loadRequests()" class="refresh-btn">Refresh</button>
+      </div>
+
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Student Name</th>
+              <th>Reg Number</th>
+              <th>Fee Type</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Faculty</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTableBody">
+            <tr>
+              <td colspan="8" class="empty-state">
+                <div class="empty-icon">Loading...</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="selectedDetails" class="card details-card hidden">
+      <h2 class="section-title">Selected Student Details</h2>
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="detail-label">Student Name</div>
+          <div class="detail-value" id="detailStudentName"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Registration Number</div>
+          <div class="detail-value" id="detailRegNumber"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Academic Year</div>
+          <div class="detail-value" id="detailYear"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Branch</div>
+          <div class="detail-value" id="detailBranch"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Section</div>
+          <div class="detail-value" id="detailSection"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Fee Type</div>
+          <div class="detail-value" id="detailFeeType"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Amount</div>
+          <div class="detail-value" id="detailAmount"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">CRT Fee</div>
+          <div class="detail-value" id="detailCrtFee"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Attendance</div>
+          <div class="detail-value" id="detailAttendance"></div>
+        </div>
+      </div>
+      <button onclick="hideDetails()" class="hide-btn">Hide Details</button>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Update Request Status</h2>
+      <form id="hodForm" class="hod-form">
+        <div class="form-group">
+          <label class="form-label">Request ID</label>
+          <input type="text" id="requestId" placeholder="Request ID" required class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="status" required class="form-select">
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approve</option>
+            <option value="Rejected">Reject</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Faculty Name</label>
+          <input type="text" id="faculty" placeholder="Enter faculty name" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <input type="text" id="reason" placeholder="Reason for status change (required for rejection)" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-success">Update Request Status</button>
+      </form>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <button onclick="logout()" class="btn btn-secondary">Logout</button>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/hod.js"></script>
+</body>
+</html>
